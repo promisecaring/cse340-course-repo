@@ -1,7 +1,8 @@
+
 import { db } from './db.js';
 
 // Get all organizations from the database
-export async function getAllOrganizations() {
+export const getAllOrganizations = async () => {
     try {
         const result = await db.query(
             'SELECT * FROM organization ORDER BY organization_id'
@@ -12,10 +13,10 @@ export async function getAllOrganizations() {
         console.error('Error retrieving organizations:', error);
         throw error;
     }
-}
+};
 
 // Get one organization by its ID
-export async function getOrganizationDetails(organizationId) {
+export const getOrganizationDetails = async (organizationId) => {
     try {
         const query = `
             SELECT
@@ -36,4 +37,4 @@ export async function getOrganizationDetails(organizationId) {
         console.error('Error retrieving organization details:', error);
         throw error;
     }
-}
+};

@@ -2,7 +2,7 @@
 import { db } from './db.js';
 
 // Get all service projects with their organization names
-export async function getAllProjects() {
+export const getAllProjects = async () => {
     try {
         const result = await db.query(
             `SELECT
@@ -24,10 +24,10 @@ export async function getAllProjects() {
         console.error('Error retrieving service projects:', error);
         throw error;
     }
-}
+};
 
 // Get all projects belonging to a specific organization
-export async function getProjectsByOrganizationId(organizationId) {
+export const getProjectsByOrganizationId = async (organizationId) => {
     try {
         const query = `
             SELECT
@@ -50,10 +50,10 @@ export async function getProjectsByOrganizationId(organizationId) {
         console.error('Error retrieving projects by organization:', error);
         throw error;
     }
-}
+};
 
 // Get details of one service project
-export async function getProjectDetails(projectId) {
+export const getProjectDetails = async (projectId) => {
     try {
         const query = `
             SELECT
@@ -78,4 +78,4 @@ export async function getProjectDetails(projectId) {
         console.error('Error retrieving project details:', error);
         throw error;
     }
-}
+};

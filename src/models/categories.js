@@ -2,7 +2,7 @@
 import { db } from './db.js';
 
 // Get all categories
-export async function getAllCategories() {
+export const getAllCategories = async () => {
     try {
         const result = await db.query(
             `SELECT category_id, name
@@ -15,10 +15,10 @@ export async function getAllCategories() {
         console.error('Error retrieving categories:', error);
         throw error;
     }
-}
+};
 
 // Get a single category by its ID
-export async function getCategoryById(categoryId) {
+export const getCategoryById = async (categoryId) => {
     try {
         const query = `
             SELECT category_id, name
@@ -34,10 +34,10 @@ export async function getCategoryById(categoryId) {
         console.error('Error retrieving category by ID:', error);
         throw error;
     }
-}
+};
 
 // Get all categories belonging to a specific project
-export async function getCategoriesByProjectId(projectId) {
+export const getCategoriesByProjectId = async (projectId) => {
     try {
         const query = `
             SELECT
@@ -58,10 +58,10 @@ export async function getCategoriesByProjectId(projectId) {
         console.error('Error retrieving categories by project:', error);
         throw error;
     }
-}
+};
 
 // Get all projects belonging to a specific category
-export async function getProjectsByCategoryId(categoryId) {
+export const getProjectsByCategoryId = async (categoryId) => {
     try {
         const query = `
             SELECT
@@ -89,4 +89,4 @@ export async function getProjectsByCategoryId(categoryId) {
         console.error('Error retrieving projects by category:', error);
         throw error;
     }
-}
+};

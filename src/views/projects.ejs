@@ -1,5 +1,4 @@
-
-<%- include('partials/header', { title: 'Service Projects' }) %>
+ <%- include('partials/header', { title: 'Service Projects' }) %>
 
 <main>
 
@@ -35,16 +34,16 @@
                                 <%= project.organization_name %>
                             </span>
 
-                           <h3>
-    <%= new Date(project.project_date).toLocaleDateString('en-GB', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'UTC'
-    }) %>:
-    <%= project.title %>
-    (<%= project.organization_name %>)
-</h3>
+                            <h3>
+                                <%= new Date(project.project_date).toLocaleDateString('en-GB', {
+                                    day: 'numeric',
+                                    month: 'long',
+                                    year: 'numeric',
+                                    timeZone: 'UTC'
+                                }) %>:
+                                <%= project.title %>
+                                (<%= project.organization_name %>)
+                            </h3>
 
                             <p>
                                 <%= project.description %>
@@ -55,7 +54,9 @@
                                 <%= project.location %>
                             </p>
 
-                           
+                            <a href="/project/<%= project.project_id %>" class="btn">
+                                View Project Details
+                            </a>
 
                         </div>
                     </article>
