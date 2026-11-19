@@ -90,3 +90,87 @@ export const getProjectsByCategoryId = async (categoryId) => {
         throw error;
     }
 };
+
+// Assign one category to a project
+const assignCategoryToProject = async (projectId, categoryId) => {
+    try {
+        const query = `
+            INSERT INTO project_category (project_id, category_id)
+            VALUES ($1, $2);
+        `;
+
+        await db.query(query, [projectId, categoryId]);
+    } catch (error) {
+        console.error('Error assigning category to project:', error);
+        throw error;
+    }
+};
+
+// Replace all category assignments for a project
+export const updateCategoryAssignments = async (projectId, categoryIds) => {
+    try {
+        // Remove the project's existing category assignments
+        const deleteQuery = `
+            DELETE FROM project_category
+            WHERE project_id = $1;
+        `;
+
+        await db.query(deleteQuery, [projectId]);
+
+        // Add the newly selected categories
+        for (const categoryId of categoryIds) {
+            await assignCategoryToProject(projectId, categoryId);
+        }
+
+        return true;
+    } catch (error) {
+        console.error('Error updating project category assignments:', error);
+        throw error;
+    }
+};
+
+
+// Create a new category
+export const createCategory = async (name) => {
+    try {
+        const query = `
+            INSERT INTO category (name)
+            VALUES ($1)
+            RETURNING category_id;
+        `;
+
+        const queryParams = [name];
+        const result = await db.query(query, queryParams);
+
+        if (result.rows.length === 0) {
+            throw new Error('Failed to create category');
+        }
+
+        return result.rows[0].category_id;
+
+    } catch (error) {
+        console.error('Error creating category:', error);
+        throw error;
+    }
+};
+
+
+// Update an existing category
+export const updateCategory = async (categoryId, name) => {
+    try {
+        const query = `
+            UPDATE category
+            SET name = $1
+            WHERE category_id = $2;
+        `;
+
+        const queryParams = [name, categoryId];
+        const result = await db.query(query, queryParams);
+
+        return result.rowCount;
+
+    } catch (error) {
+        console.error('Error updating category:', error);
+        throw error;
+    }
+};

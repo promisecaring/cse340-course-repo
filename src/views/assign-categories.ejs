@@ -1,0 +1,81 @@
+
+<%- include('partials/header', { title: title }) %>
+
+<main class="page-container">
+
+    <div class="page-banner">
+        <div class="banner-content">
+            <span class="eyebrow">PROJECT MANAGEMENT</span>
+
+            <h1><%= title %></h1>
+
+            <p>
+                Select the categories that best describe this service project.
+            </p>
+        </div>
+    </div>
+
+    <section class="organizations-section">
+
+        <h2><%= projectDetails.title %></h2>
+
+        <form
+            action="/project/<%= projectId %>/assign-categories"
+            method="POST"
+        >
+
+            <div class="form-group">
+
+                <h3>Available Categories</h3>
+
+                <% if (categories.length > 0) { %>
+
+                    <% categories.forEach((category) => { %>
+
+                        <div class="category-checkbox">
+
+                            <input
+                                type="checkbox"
+                                id="category-<%= category.category_id %>"
+                                name="categoryIds"
+                                value="<%= category.category_id %>"
+                                <%= assignedCategories.some(
+                                    assigned =>
+                                        String(assigned.category_id) ===
+                                        String(category.category_id)
+                                ) ? 'checked' : '' %>
+                            />
+
+                            <label for="category-<%= category.category_id %>">
+                                <%= category.name %>
+                            </label>
+
+                        </div>
+
+                    <% }); %>
+
+                <% } else { %>
+
+                    <p>No categories are currently available.</p>
+
+                <% } %>
+
+            </div>
+
+            <button type="submit">
+                Update Categories
+            </button>
+
+        </form>
+
+        <p>
+            <a href="/project/<%= projectId %>">
+                Back to Project Details
+            </a>
+        </p>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

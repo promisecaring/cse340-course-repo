@@ -62,6 +62,15 @@
                     <p>No categories assigned to this project.</p>
                 <% } %>
 
+                <p>
+                    <a
+    href="/project/<%= projectDetails.project_id %>/assign-categories"
+    class="btn"
+>
+    Edit Categories
+</a>
+                </p>
+
             </div>
         </article>
 
@@ -69,6 +78,16 @@
             <a href="/projects">← Back to All Projects</a>
         </p>
     </section>
+
+    <p>
+    <a
+    href="/edit-project/<%= projectDetails.project_id %>"
+    class="btn"
+>
+    Edit Project
+</a>
+</p>
+
 </main>
 
 <%- include('partials/footer') %>

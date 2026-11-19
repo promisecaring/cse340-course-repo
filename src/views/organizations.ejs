@@ -47,10 +47,10 @@
                             </span>
 
                             <h3>
-    <a href="/organization/<%= organization.organization_id %>">
-        <%= organization.name %>
-    </a>
-</h3>
+                                <a href="/organization/<%= organization.organization_id %>">
+                                    <%= organization.name %>
+                                </a>
+                            </h3>
 
                             <p><%= organization.description %></p>
 
@@ -78,5 +78,13 @@
     </section>
 
 </section>
+
+<p>
+    <a href="/new-organization" class="btn">
+    + Add New Organization
+</a>
+
+</p>
+
 
 <%- include('partials/footer') %>
