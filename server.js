@@ -19,7 +19,7 @@ const app = express();
 
 // Set up session management
 app.use(session({
-    secret: SESSION_SECRET,
+    secret: SESSION_SECRET || 'development-only-secret-change-this',
     resave: false,
     saveUninitialized: true,
     cookie: { maxAge: 60 * 60 * 1000 }
@@ -46,9 +46,19 @@ app.use((req, res, next) => {
     next();
 });
 
-// Middleware to make NODE_ENV available to all templates
+// Middleware to make login status and NODE_ENV available to all templates
 app.use((req, res, next) => {
+    res.locals.isLoggedIn = false;
+
+    if (req.session && req.session.user) {
+        res.locals.isLoggedIn = true;
+    }
+
+    // Make user information available to EJS templates
+    res.locals.user = req.session?.user || null;
+
     res.locals.NODE_ENV = NODE_ENV;
+
     next();
 });
 

@@ -1,3 +1,12 @@
+import {
+    showRegisterForm,
+    processRegisterForm,
+    showLoginForm,
+    processLoginForm,
+    processLogout,
+    requireLogin,
+    showDashboard
+} from './controllers/users.js';
 
 import express from 'express';
 
@@ -115,5 +124,19 @@ router.post(
     '/project/:projectId/assign-categories',
     processAssignCategoriesForm
 );
+
+// User registration routes
+router.get('/register', showRegisterForm);
+router.post('/register', processRegisterForm);
+
+// User login routes
+router.get('/login', showLoginForm);
+router.post('/login', processLoginForm);
+router.get('/logout', processLogout);
+
+// Protected dashboard route
+router.get('/dashboard', requireLogin, showDashboard);
+
+
 
 export default router;

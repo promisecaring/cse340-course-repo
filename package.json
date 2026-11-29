@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/promisecaring/cse340-course-repo#readme",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "dotenv": "^18.0.9",
     "ejs": "^7.0.2",
     "express": "^5.3.0",

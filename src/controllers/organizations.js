@@ -125,7 +125,7 @@ const processNewOrganizationForm = async (req, res) => {
     res.redirect(`/organization/${organizationId}`);
 };
 
-// Process the edit organization form
+
 // Process the edit organization form
 const processEditOrganizationForm = async (req, res) => {
     const organizationId = req.params.id;
