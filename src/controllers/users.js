@@ -1,6 +1,10 @@
 
 import bcrypt from 'bcrypt';
-import { createUser, authenticateUser } from '../models/users.js';
+import {
+    createUser,
+    authenticateUser,
+    getAllUsers
+} from '../models/users.js';
 
 // Display the registration form
 const showRegisterForm = (req, res) => {
@@ -25,7 +29,6 @@ const processRegisterForm = async (req, res) => {
         const passwordHash = await bcrypt.hash(password, salt);
 
         await createUser(name, email, passwordHash);
-
         return res.redirect('/');
     } catch (error) {
         console.error('Error registering user:', error);
@@ -60,7 +63,6 @@ const processLoginForm = async (req, res) => {
 
         if (user) {
             req.session.user = user;
-
             req.flash('success', 'Login successful!');
 
             if (res.locals.NODE_ENV === 'development') {
@@ -68,30 +70,23 @@ const processLoginForm = async (req, res) => {
             }
 
             return res.redirect('/dashboard');
-        } else {
-            req.flash('error', 'Invalid email or password.');
-            return res.redirect('/login');
         }
+
+        req.flash('error', 'Invalid email or password.');
+        return res.redirect('/login');
     } catch (error) {
         console.error('Error during login:', error);
-
         req.flash('error', 'An error occurred during login. Please try again.');
-
         return res.redirect('/login');
     }
 };
 
 // Process logout
 const processLogout = (req, res, next) => {
-    if (!req.session) {
-        return res.redirect('/login');
-    }
+    if (!req.session) return res.redirect('/login');
 
     req.session.destroy((error) => {
-        if (error) {
-            return next(error);
-        }
-
+        if (error) return next(error);
         return res.redirect('/login?logout=success');
     });
 };
@@ -106,6 +101,23 @@ const requireLogin = (req, res, next) => {
     next();
 };
 
+// Protect routes based on user role
+const requireRole = (role) => {
+    return (req, res, next) => {
+        if (!req.session || !req.session.user) {
+            req.flash('error', 'You must be logged in to access that page.');
+            return res.redirect('/login');
+        }
+
+        if (req.session.user.role_name !== role) {
+            req.flash('error', 'You do not have permission to access that page.');
+            return res.redirect('/dashboard');
+        }
+
+        next();
+    };
+};
+
 // Display the user's dashboard
 const showDashboard = (req, res) => {
     const user = req.session.user;
@@ -113,11 +125,27 @@ const showDashboard = (req, res) => {
     res.render('dashboard', {
         title: 'Dashboard',
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: user.role_name,
+        isAdmin: user.role_name === 'admin'
     });
 };
 
-// Export controller functions
+// Display all registered users (admin only)
+const showUsers = async (req, res, next) => {
+    try {
+        const users = await getAllUsers();
+
+        res.render('users', {
+            title: 'Registered Users',
+            users
+        });
+    } catch (error) {
+        console.error('Error retrieving users:', error);
+        next(error);
+    }
+};
+
 export {
     showRegisterForm,
     processRegisterForm,
@@ -125,5 +153,7 @@ export {
     processLoginForm,
     processLogout,
     requireLogin,
-    showDashboard
+    requireRole,
+    showDashboard,
+    showUsers
 };

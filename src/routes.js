@@ -5,7 +5,9 @@ import {
     processLoginForm,
     processLogout,
     requireLogin,
-    showDashboard
+    requireRole,
+    showDashboard,
+    showUsers
 } from './controllers/users.js';
 
 import express from 'express';
@@ -136,6 +138,9 @@ router.get('/logout', processLogout);
 
 // Protected dashboard route
 router.get('/dashboard', requireLogin, showDashboard);
+
+// Admin-only registered users route
+router.get('/users', requireLogin, requireRole('admin'), showUsers);
 
 
 

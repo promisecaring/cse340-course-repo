@@ -8,6 +8,15 @@
 
     <p>Name: <%= name %></p>
     <p>Email: <%= email %></p>
+
+    <% if (isAdmin) { %>
+        <section>
+            <h2>Administrator Controls</h2>
+            <p>
+                <a href="/users">View All Registered Users</a>
+            </p>
+        </section>
+    <% } %>
 </main>
 
 <%- include('partials/footer') %>
