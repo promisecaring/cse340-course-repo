@@ -1,3 +1,4 @@
+import { getVolunteeredProjects } from '../models/projects.js';
 
 import bcrypt from 'bcrypt';
 import {
@@ -118,17 +119,28 @@ const requireRole = (role) => {
     };
 };
 
-// Display the user's dashboard
-const showDashboard = (req, res) => {
-    const user = req.session.user;
 
-    res.render('dashboard', {
-        title: 'Dashboard',
-        name: user.name,
-        email: user.email,
-        role: user.role_name,
-        isAdmin: user.role_name === 'admin'
-    });
+// Display the user's dashboard
+const showDashboard = async (req, res, next) => {
+    try {
+        const user = req.session.user;
+
+        // Get all projects the user has volunteered for
+        const volunteeredProjects =
+            await getVolunteeredProjects(user.user_id);
+
+        res.render('dashboard', {
+            title: 'Dashboard',
+            name: user.name,
+            email: user.email,
+            role: user.role_name,
+            isAdmin: user.role_name === 'admin',
+            volunteeredProjects
+        });
+    } catch (error) {
+        console.error('Error loading dashboard:', error);
+        next(error);
+    }
 };
 
 // Display all registered users (admin only)

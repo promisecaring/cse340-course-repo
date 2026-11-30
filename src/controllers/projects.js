@@ -6,7 +6,10 @@ import {
     getAllProjects,
     getProjectDetails,
     createProject,
-    updateProject
+    updateProject,
+    addVolunteer,
+    removeVolunteer,
+    getVolunteeredProjects
 } from '../models/projects.js';
 
 // Import the categories model function
@@ -59,7 +62,7 @@ const showProjectsPage = async (req, res) => {
     res.render('projects', { title, projects });
 };
 
-// Display details for one service project
+
 const showProjectDetailsPage = async (req, res, next) => {
     try {
         const projectId = req.params.id;
@@ -74,12 +77,27 @@ const showProjectDetailsPage = async (req, res, next) => {
 
         const categories = await getCategoriesByProjectId(projectId);
 
+        let isVolunteer = false;
+
+        // Check whether the logged-in user has volunteered
+        if (req.session.user) {
+            const userId = req.session.user.user_id;
+
+            const volunteeredProjects =
+                await getVolunteeredProjects(userId);
+
+            isVolunteer = volunteeredProjects.some(
+                project => project.project_id === Number(projectId)
+            );
+        }
+
         const title = 'Service Project Details';
 
         res.render('project', {
             title,
             projectDetails,
-            categories
+            categories,
+            isVolunteer
         });
     } catch (error) {
         next(error);
@@ -233,6 +251,64 @@ const processNewProjectForm = async (req, res) => {
     }
 };
 
+
+// =========================================
+// W06: VOLUNTEER CONTROLLER FUNCTIONS
+// =========================================
+
+// Add the logged-in user as a project volunteer
+const processAddVolunteer = async (req, res, next) => {
+    try {
+        const userId = req.session.user.user_id;
+        const projectId = req.params.id;
+
+        await addVolunteer(userId, projectId);
+
+        req.flash('success', 'You are now volunteering for this project!');
+
+        res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        console.error('Error adding volunteer:', error);
+        next(error);
+    }
+};
+
+// Remove the logged-in user as a project volunteer
+const processRemoveVolunteer = async (req, res, next) => {
+    try {
+        const userId = req.session.user.user_id;
+        const projectId = req.params.id;
+
+        await removeVolunteer(userId, projectId);
+
+        req.flash('success', 'You have removed yourself from this project.');
+
+        res.redirect(`/project/${projectId}`);
+    } catch (error) {
+        console.error('Error removing volunteer:', error);
+        next(error);
+    }
+};
+
+
+
+// Remove a volunteer from a project from the dashboard
+const processRemoveVolunteerFromDashboard = async (req, res, next) => {
+    try {
+        const userId = req.session.user.user_id;
+        const projectId = req.params.id;
+
+        await removeVolunteer(userId, projectId);
+
+        req.flash('success', 'You have removed yourself from this project.');
+
+        res.redirect('/dashboard');
+    } catch (error) {
+        console.error('Error removing volunteer from dashboard:', error);
+        next(error);
+    }
+};
+
 // Export controller functions
 export {
     showProjectsPage,
@@ -241,6 +317,8 @@ export {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
+    processAddVolunteer,
+    processRemoveVolunteer,
+    processRemoveVolunteerFromDashboard,
     projectValidation
-
 };

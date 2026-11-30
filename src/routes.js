@@ -31,6 +31,9 @@ import {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
+    processAddVolunteer,
+    processRemoveVolunteer,
+    processRemoveVolunteerFromDashboard,
     projectValidation
 } from './controllers/projects.js';
 
@@ -75,6 +78,18 @@ router.post(
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
 
+// W06: Volunteer routes (logged-in users only)
+router.post(
+    '/project/:id/volunteer',
+    requireLogin,
+    processAddVolunteer
+);
+
+router.post(
+    '/project/:id/remove-volunteer',
+    requireLogin,
+    processRemoveVolunteer
+);
 
 // Create category routes
 router.get('/new-category', showNewCategoryForm);
@@ -138,6 +153,13 @@ router.get('/logout', processLogout);
 
 // Protected dashboard route
 router.get('/dashboard', requireLogin, showDashboard);
+
+// Remove volunteered project from dashboard
+router.post(
+    '/dashboard/project/:id/remove-volunteer',
+    requireLogin,
+    processRemoveVolunteerFromDashboard
+);
 
 // Admin-only registered users route
 router.get('/users', requireLogin, requireRole('admin'), showUsers);

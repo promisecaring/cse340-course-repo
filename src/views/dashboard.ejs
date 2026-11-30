@@ -17,6 +17,56 @@
             </p>
         </section>
     <% } %>
+
+    <!-- W06: Volunteered Projects -->
+    <section>
+        <h2>My Volunteered Projects</h2>
+
+        <% if (volunteeredProjects && volunteeredProjects.length > 0) { %>
+            <% volunteeredProjects.forEach(project => { %>
+                <article>
+                    <h3>
+                        <a href="/project/<%= project.project_id %>">
+                            <%= project.title %>
+                        </a>
+                    </h3>
+
+                    <p>
+                        <strong>Organization:</strong>
+                        <%= project.organization_name %>
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        <%= project.description %>
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        <%= project.location %>
+                    </p>
+
+                    <p>
+                        <strong>Project Date:</strong>
+                        <%= project.project_date %>
+                    </p>
+
+                    <form
+                        action="/dashboard/project/<%= project.project_id %>/remove-volunteer"
+                        method="POST"
+                    >
+                        <button type="submit">
+                            Remove Me as Volunteer
+                        </button>
+                    </form>
+                </article>
+
+                <hr>
+            <% }) %>
+        <% } else { %>
+            <p>You have not volunteered for any projects yet.</p>
+        <% } %>
+    </section>
 </main>
 
 <%- include('partials/footer') %>

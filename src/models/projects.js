@@ -163,3 +163,75 @@ export const updateProject = async (
 
     return result.rowCount;
 };
+
+
+// =========================================
+// W06: VOLUNTEER MODEL FUNCTIONS
+// =========================================
+
+// Add a user as a volunteer for a project
+export const addVolunteer = async (userId, projectId) => {
+    try {
+        const query = `
+            INSERT INTO project_volunteers (user_id, project_id)
+            VALUES ($1, $2)
+            ON CONFLICT (user_id, project_id) DO NOTHING;
+        `;
+
+        const queryParams = [userId, projectId];
+        const result = await db.query(query, queryParams);
+
+        return result.rowCount;
+    } catch (error) {
+        console.error('Error adding volunteer:', error);
+        throw error;
+    }
+};
+
+// Remove a user as a volunteer from a project
+export const removeVolunteer = async (userId, projectId) => {
+    try {
+        const query = `
+            DELETE FROM project_volunteers
+            WHERE user_id = $1 AND project_id = $2;
+        `;
+
+        const queryParams = [userId, projectId];
+        const result = await db.query(query, queryParams);
+
+        return result.rowCount;
+    } catch (error) {
+        console.error('Error removing volunteer:', error);
+        throw error;
+    }
+};
+
+// Get all projects a particular user has volunteered for
+export const getVolunteeredProjects = async (userId) => {
+    try {
+        const query = `
+            SELECT
+                service_project.project_id,
+                service_project.title,
+                service_project.description,
+                service_project.location,
+                service_project.project_date,
+                organization.name AS organization_name
+            FROM project_volunteers
+            JOIN service_project
+                ON project_volunteers.project_id = service_project.project_id
+            JOIN organization
+                ON service_project.organization_id = organization.organization_id
+            WHERE project_volunteers.user_id = $1
+            ORDER BY service_project.project_date;
+        `;
+
+        const queryParams = [userId];
+        const result = await db.query(query, queryParams);
+
+        return result.rows;
+    } catch (error) {
+        console.error('Error retrieving volunteered projects:', error);
+        throw error;
+    }
+};

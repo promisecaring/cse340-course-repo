@@ -88,6 +88,49 @@
 </a>
 </p>
 
+
+<!-- W06: Volunteer functionality -->
+<% if (isLoggedIn) { %>
+
+    <div class="volunteer-section">
+        <h3>Volunteer for This Project</h3>
+
+        <% if (isVolunteer) { %>
+
+            <p>
+                <strong>You are volunteering for this project!</strong>
+            </p>
+
+            <form
+                action="/project/<%= projectDetails.project_id %>/remove-volunteer"
+                method="POST"
+            >
+                <button type="submit" class="btn">
+                    Remove Me as Volunteer
+                </button>
+            </form>
+
+        <% } else { %>
+
+            <p>
+                Interested in helping? Sign up to volunteer for this project.
+            </p>
+
+            <form
+                action="/project/<%= projectDetails.project_id %>/volunteer"
+                method="POST"
+            >
+                <button type="submit" class="btn">
+                    Volunteer for This Project
+                </button>
+            </form>
+
+        <% } %>
+    </div>
+
+<% } %>
+<!-- End W06 volunteer functionality -->
+
 </main>
 
 <%- include('partials/footer') %>
