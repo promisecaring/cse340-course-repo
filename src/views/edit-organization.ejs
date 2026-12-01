@@ -14,14 +14,11 @@
     </div>
 
     <section class="organizations-section">
-
-        <form
-            action="/edit-organization/<%= organizationDetails.organization_id %>"
-            method="POST"
-        >
-
-            <div class="form-group">
-                <label for="name">Organization Name</label>
+       <form action="/edit-organization/<%= organizationDetails.organization_id %>"
+    method="POST"
+    novalidate>
+    <div class="form-group">
+    <label for="name">Organization Name</label>
                 <input
                     type="text"
                     id="name"

@@ -46,7 +46,8 @@ import {
     processNewCategoryForm,
     showEditCategoryForm,
     processEditCategoryForm,
-    categoryValidation
+    categoryValidation,
+    assignmentValidation
 } from './controllers/categories.js';
 
 const router = express.Router();
@@ -139,6 +140,7 @@ router.get(
 
 router.post(
     '/project/:projectId/assign-categories',
+    assignmentValidation,
     processAssignCategoriesForm
 );
 

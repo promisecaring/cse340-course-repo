@@ -4,7 +4,7 @@
 <main>
     <h1><%= title %></h1>
 
-    <form action="/new-organization" method="POST">
+    <form action="/new-organization" method="POST" novalidate>
         <div class="form-group">
             <label for="name">Organization Name</label>
             <input
@@ -33,6 +33,17 @@
                 id="contactEmail"
                 name="contactEmail"
                 required
+            />
+        </div>
+
+                <div class="form-group">
+            <label for="logoFilename">Logo Filename</label>
+            <input
+                type="text"
+                id="logoFilename"
+                name="logoFilename"
+                required
+                maxlength="255"
             />
         </div>
 

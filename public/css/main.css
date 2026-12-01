@@ -882,3 +882,21 @@ body:has(.homepage) {
     background-color: #d1ecf1;
     border-color: #bee5eb;
 }
+
+
+/* Add New Service Project button */
+.btn {
+    display: inline-block;
+    background-color: #12304A;
+    color: #ffffff !important;
+    padding: 14px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #245578;
+    color: #ffffff !important;
+}

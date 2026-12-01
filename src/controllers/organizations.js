@@ -18,6 +18,7 @@ const organizationValidation = [
         .trim()
         .notEmpty()
         .withMessage('Organization name is required')
+        .bail()
         .isLength({ min: 3, max: 150 })
         .withMessage('Organization name must be between 3 and 150 characters')
         .escape(),
@@ -26,6 +27,7 @@ const organizationValidation = [
         .trim()
         .notEmpty()
         .withMessage('Organization description is required')
+        .bail()
         .isLength({ max: 500 })
         .withMessage('Organization description cannot exceed 500 characters')
         .escape(),
@@ -35,9 +37,19 @@ const organizationValidation = [
         .normalizeEmail()
         .notEmpty()
         .withMessage('Contact email is required')
+        .bail()
         .isEmail()
-        .withMessage('Please provide a valid email address')
+        .withMessage('Please provide a valid email address'),
+
+    body('logoFilename')
+        .trim()
+        .notEmpty()
+        .withMessage('Logo filename is required')
+        .bail()
+        .isLength({ max: 255 })
+        .withMessage('Logo filename cannot exceed 255 characters')
 ];
+
 
 // Display all organizations
 const showOrganizationsPage = async (req, res) => {
@@ -109,9 +121,7 @@ const processNewOrganizationForm = async (req, res) => {
         return res.redirect('/new-organization');
     }
 
-    const { name, description, contactEmail } = req.body;
-
-    const logoFilename = 'placeholder-logo.png';
+    const { name, description, contactEmail, logoFilename } = req.body;
 
     const organizationId = await createOrganization(
         name,

@@ -106,29 +106,40 @@ const assignCategoryToProject = async (projectId, categoryId) => {
     }
 };
 
-// Replace all category assignments for a project
 export const updateCategoryAssignments = async (projectId, categoryIds) => {
-    try {
-        // Remove the project's existing category assignments
-        const deleteQuery = `
-            DELETE FROM project_category
-            WHERE project_id = $1;
-        `;
+    const client = await db.connect();
 
-        await db.query(deleteQuery, [projectId]);
+    try {
+        await client.query('BEGIN');
+
+        // Remove existing category assignments
+        await client.query(
+            `DELETE FROM project_category
+             WHERE project_id = $1`,
+            [projectId]
+        );
 
         // Add the newly selected categories
         for (const categoryId of categoryIds) {
-            await assignCategoryToProject(projectId, categoryId);
+            await client.query(
+                `INSERT INTO project_category (project_id, category_id)
+                 VALUES ($1, $2)`,
+                [projectId, categoryId]
+            );
         }
+
+        await client.query('COMMIT');
 
         return true;
     } catch (error) {
+        await client.query('ROLLBACK');
+
         console.error('Error updating project category assignments:', error);
         throw error;
+    } finally {
+        client.release();
     }
 };
-
 
 // Create a new category
 export const createCategory = async (name) => {

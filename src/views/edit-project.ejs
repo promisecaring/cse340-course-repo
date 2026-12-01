@@ -16,8 +16,11 @@
 
     <section class="organizations-section">
 
-        <form action="/edit-project/<%= projectDetails.project_id %>" method="POST">
-
+        <form
+    action="/edit-project/<%= projectDetails.project_id %>"
+    method="POST"
+    novalidate
+>
             <div class="form-group">
                 <label for="title">Project Title</label>
                 <input

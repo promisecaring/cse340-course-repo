@@ -24,6 +24,7 @@ const projectValidation = [
         .trim()
         .notEmpty()
         .withMessage('Title is required')
+        .bail()
         .isLength({ min: 3, max: 200 })
         .withMessage('Title must be between 3 and 200 characters'),
 
@@ -31,6 +32,7 @@ const projectValidation = [
         .trim()
         .notEmpty()
         .withMessage('Description is required')
+        .bail()
         .isLength({ max: 999 })
         .withMessage('Description must be less than 1000 characters'),
 
@@ -38,20 +40,26 @@ const projectValidation = [
         .trim()
         .notEmpty()
         .withMessage('Location is required')
+        .bail()
         .isLength({ max: 199 })
         .withMessage('Location must be less than 200 characters'),
 
     body('date')
+        .trim()
         .notEmpty()
         .withMessage('Date is required')
+        .bail()
         .isISO8601()
         .withMessage('Date must be a valid date format'),
 
     body('organizationId')
+        .trim()
         .notEmpty()
         .withMessage('Organization is required')
+        .bail()
         .isInt()
         .withMessage('Organization must be a valid integer')
+
 ];
 
 // Display all service projects

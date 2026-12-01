@@ -25,6 +25,21 @@ const categoryValidation = [
         .withMessage('Category name must be between 3 and 100 characters')
 ];
 
+
+// Validate category assignment form
+const assignmentValidation = [
+    body('categoryIds')
+        .optional()
+        .customSanitizer(value =>
+            Array.isArray(value) ? value : [value]
+        )
+        .custom(value =>
+            value.every(id => /^\d+$/.test(id))
+        )
+        .withMessage('Invalid category selection')
+];
+
+
 // Display all categories
 const showCategoriesPage = async (req, res) => {
     const categories = await getAllCategories();
@@ -199,11 +214,23 @@ const processEditCategoryForm = async (req, res, next) => {
 
 // Process the category assignment form
 const processAssignCategoriesForm = async (req, res, next) => {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        errors.array().forEach((error) => {
+            req.flash('error', error.msg);
+        });
+
+        return res.redirect(
+            `/project/${req.params.projectId}/assign-categories`
+        );
+    }
+
     try {
         const projectId = req.params.projectId;
 
-        // Get selected category IDs from the form
-        const selectedCategoryIds = req.body.categoryIds || [];
+// Get selected category IDs from the form
+const selectedCategoryIds = req.body.categoryIds || [];
 
         // Ensure category IDs are always stored in an array
         const categoryIdsArray = Array.isArray(selectedCategoryIds)
@@ -233,5 +260,6 @@ export {
     processNewCategoryForm,
     showEditCategoryForm,
     processEditCategoryForm,
-    categoryValidation
+    categoryValidation,
+    assignmentValidation
 };

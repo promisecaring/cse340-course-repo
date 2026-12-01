@@ -14,10 +14,8 @@
             <h2>Edit Category</h2>
         </div>
 
-        <form
-            action="/edit-category/<%= categoryDetails.category_id %>"
-            method="POST"
-        >
+        <form action="/edit-category/<%= categoryDetails.category_id %>" method="POST" novalidate>
+                 >
             <div class="form-group">
                 <label for="name">Category Name</label>
                 <input
