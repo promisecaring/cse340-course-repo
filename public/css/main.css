@@ -900,3 +900,23 @@ body:has(.homepage) {
     background-color: #245578;
     color: #ffffff !important;
 }
+
+.category-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.category-tags .project-category {
+    position: static;
+    display: inline-block;
+    margin: 0;
+    background: #FFF2D9;
+    color: #12304A;
+    padding: 8px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    }

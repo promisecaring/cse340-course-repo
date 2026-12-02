@@ -62,7 +62,7 @@ export const getProjectDetails = async (projectId) => {
                 service_project.title,
                 service_project.description,
                 service_project.location,
-                service_project.project_date,
+                TO_CHAR(service_project.project_date, 'YYYY-MM-DD') AS project_date,
                 organization.name AS organization_name
             FROM service_project
             JOIN organization
